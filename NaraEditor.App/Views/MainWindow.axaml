@@ -11,16 +11,20 @@
         Title="NaraEditor.App"
         Width="500"
         Height="600">
-
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
-    </Design.DataContext>
-
-    <avaloniaEdit:TextEditor Text="Hello AvaloniaEdit!"
-                             ShowLineNumbers="True"
-                             FontFamily="Cascadia Code,Consolas,Menlo,Monospace"
-                             FontSize="22"/>
+    
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="_Open"
+                          Command="{Binding OpenFileCommand}"/>
+            </MenuItem>
+        </Menu>
+        
+        <avaloniaEdit:TextEditor Document="{Binding FileContent, Mode=TwoWay}"
+                                 ShowLineNumbers="True"
+                                 FontFamily="Cascadia Code,Consolas,Menlo,Monospace"
+                                 FontSize="22"
+                                 Name="Editor"/>
+    </DockPanel>
 
 </Window>
