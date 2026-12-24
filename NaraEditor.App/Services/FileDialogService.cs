@@ -18,4 +18,18 @@ public class FileDialogService(IStorageProvider storageProvider) : IFileDialogSe
 
         return files.Count >= 1 ? files[0].TryGetLocalPath() : null;
     }
+
+    public async Task<string?> SaveFileAsync()
+    {
+        var file = await storageProvider.SaveFilePickerAsync(
+            new FilePickerSaveOptions()
+            {
+                Title = "Save Text File",
+                DefaultExtension = "txt",
+                FileTypeChoices =  [FilePickerFileTypes.TextPlain],
+                ShowOverwritePrompt = true
+            });
+
+        return file?.TryGetLocalPath();
+    }
 }

@@ -15,8 +15,12 @@
     <DockPanel>
         <Menu DockPanel.Dock="Top">
             <MenuItem Header="_File">
-                <MenuItem Header="_Open"
+                <MenuItem Header="_Open..."
                           Command="{Binding OpenFileCommand}"/>
+                <MenuItem Header="_Save"
+                          Command="{Binding SaveFileCommand}"/>
+                <MenuItem Header="Save As..."
+                          Command="{Binding SaveFileAsCommand}"/>
             </MenuItem>
         </Menu>
         
