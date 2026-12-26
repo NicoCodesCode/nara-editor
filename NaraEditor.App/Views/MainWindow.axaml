@@ -24,6 +24,24 @@
             </MenuItem>
         </Menu>
         
+        <Border DockPanel.Dock="Bottom"
+                Padding="8,4"
+                BorderThickness="0,1,0,0"
+                BorderBrush="Gray">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0"
+                           Text="{Binding ErrorMessage}"
+                           Foreground="IndianRed"
+                           TextTrimming="CharacterEllipsis"/>
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="16">
+                    <TextBlock Text="Line count"/>
+                    <TextBlock Text="Word count"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
         <avaloniaEdit:TextEditor Document="{Binding FileContent, Mode=TwoWay}"
                                  ShowLineNumbers="True"
                                  FontFamily="Cascadia Code,Consolas,Menlo,Monospace"
