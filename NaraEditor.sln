@@ -4,7 +4,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NaraEditor.App", "NaraEdito
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NaraEditor.Core", "NaraEditor.Core\NaraEditor.Core.csproj", "{4C547AFF-F7AB-4BDB-A3DD-2205ECFDD5E6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NaraEditor.Core.Tests", "NaraEditor.Core.Tests\NaraEditor.Core.Tests.csproj", "{88013E0C-0574-4042-BDBA-051ACE8067DB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NaraEditor.Core.Tests", "NaraEditor.Core.Tests\NaraEditor.Core.Tests.csproj", "{A644E1F3-731C-49F3-8576-ED8912FE419A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -20,9 +20,9 @@ Global
 		{4C547AFF-F7AB-4BDB-A3DD-2205ECFDD5E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4C547AFF-F7AB-4BDB-A3DD-2205ECFDD5E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4C547AFF-F7AB-4BDB-A3DD-2205ECFDD5E6}.Release|Any CPU.Build.0 = Release|Any CPU
-		{88013E0C-0574-4042-BDBA-051ACE8067DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{88013E0C-0574-4042-BDBA-051ACE8067DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{88013E0C-0574-4042-BDBA-051ACE8067DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{88013E0C-0574-4042-BDBA-051ACE8067DB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A644E1F3-731C-49F3-8576-ED8912FE419A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A644E1F3-731C-49F3-8576-ED8912FE419A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A644E1F3-731C-49F3-8576-ED8912FE419A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A644E1F3-731C-49F3-8576-ED8912FE419A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
