@@ -5,25 +5,36 @@ using App.Services;
 using AvaloniaEdit.Document;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using NaraEditor.Core;
 
 namespace App.ViewModels;
 
-public partial class MainViewModel(IFileDialogService fileDialogService) : ViewModelBase
+public partial class MainViewModel : ViewModelBase
 {
+    private readonly IFileDialogService _fileDialogService; 
+    private string? _currentFilePath;
+    
     [ObservableProperty]
-    public partial TextDocument FileContent { get; set; } = new("Hello, World!");
+    public partial TextDocument FileContent { get; set; } = new();
 
+    [ObservableProperty]
+    public partial int WordCount { get; set; } = 0;
+    
     [ObservableProperty] 
     public partial string? ErrorMessage { get; set; } = null;
 
-    private string? _currentFilePath;
+    public MainViewModel(IFileDialogService fileDialogService)
+    {
+        _fileDialogService = fileDialogService;
+        FileContent?.TextChanged += OnTextChanged;
+    }
     
     [RelayCommand]
     private async Task OpenFile()
     {
         ErrorMessage = null;
         
-        string? path = await fileDialogService.OpenFileAsync();
+        string? path = await _fileDialogService.OpenFileAsync();
         try
         {
             if (path != null)
@@ -45,7 +56,7 @@ public partial class MainViewModel(IFileDialogService fileDialogService) : ViewM
         ErrorMessage = null;
         
         if (_currentFilePath != null)
-            await WriteFileToPath(_currentFilePath, FileContent.Text);
+            await TryWriteFileToPath(_currentFilePath, FileContent.Text);
         else
             await SaveFileAs();
     }
@@ -55,23 +66,38 @@ public partial class MainViewModel(IFileDialogService fileDialogService) : ViewM
     {
         ErrorMessage = null;
         
-        string? path = await fileDialogService.SaveFileAsync();
-        if (path is not null)
+        string? path = await _fileDialogService.SaveFileAsync();
+        if (path is null) return;
+        
+        if (await TryWriteFileToPath(path, FileContent.Text))
         {
-            await WriteFileToPath(path, FileContent.Text);
             _currentFilePath = path;
         }
     }
+    
+    partial void OnFileContentChanged(TextDocument oldValue, TextDocument newValue)
+    {
+        oldValue.TextChanged -= OnTextChanged;
+        newValue.TextChanged += OnTextChanged;
+        OnTextChanged(this, EventArgs.Empty);
+    }
+    
+    private void OnTextChanged(object? sender, EventArgs e)
+    {
+        WordCount = WordCounter.Count(FileContent.Text);
+    }
 
-    private async Task WriteFileToPath(string path, string contents)
+    private async Task<bool> TryWriteFileToPath(string path, string contents)
     {
         try
         {
             await File.WriteAllTextAsync(path, contents);
+            return true;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             ErrorMessage = $"Could not save file: {e.Message}";
+            return false;
         }
     }
 }

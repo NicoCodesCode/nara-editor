@@ -36,8 +36,8 @@
                 <StackPanel Grid.Column="1"
                             Orientation="Horizontal"
                             Spacing="16">
-                    <TextBlock Text="Line count"/>
-                    <TextBlock Text="Word count"/>
+                    <TextBlock Text="{Binding FileContent.LineCount, StringFormat='Lines: {0}'}"/>
+                    <TextBlock Text="{Binding WordCount, StringFormat='Words: {0}'}"/>
                 </StackPanel>
             </Grid>
         </Border>
