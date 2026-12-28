@@ -6,4 +6,12 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <None Remove="Data\cmudict.dict" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <EmbeddedResource Include="Data\cmudict.dict" />
+    </ItemGroup>
+
 </Project>
