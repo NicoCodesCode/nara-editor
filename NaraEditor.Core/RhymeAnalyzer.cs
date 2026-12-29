@@ -1,0 +1,17 @@
+namespace NaraEditor.Core;
+
+public static class RhymeAnalyzer
+{
+    public static bool TryGetRhymingPart(string word, out string? rhymingPart)
+    {
+        rhymingPart = null;
+        if (!CmuDictionary.TryGetPhonemes(word, out string[]? phonemes)) return false;
+        
+        int stressedSyllableIndex = Array.FindLastIndex(phonemes, 
+            p => p.EndsWith('1') || p.EndsWith('2'));
+        if (stressedSyllableIndex == -1) return false;
+        
+        rhymingPart = string.Join(' ', phonemes.Skip(stressedSyllableIndex));
+        return true;
+    }
+}
