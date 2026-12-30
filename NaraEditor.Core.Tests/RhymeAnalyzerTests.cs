@@ -31,4 +31,41 @@ public class RhymeAnalyzerTests
         Assert.False(RhymeAnalyzer.TryGetRhymingPart("asdf", out string? rhymingPart));
         Assert.Null(rhymingPart);
     }
+
+    [Fact]
+    public void DoRhyme_CatAndHat_ReturnsTrue()
+    {
+        Assert.True(RhymeAnalyzer.DoRhyme("cat", "hat"));
+    }
+
+    [Fact]
+    public void DoRhyme_CatAndDog_ReturnsFalse()
+    {
+        Assert.False(RhymeAnalyzer.DoRhyme("cat", "dog"));
+    }
+
+    [Fact]
+    public void DoRhyme_SameWord_ReturnsTrue()
+    {
+        Assert.True(RhymeAnalyzer.DoRhyme("cat", "cat"));
+    }
+
+    [Fact]
+    public void DoRhyme_DifferentCase_ReturnsTrue()
+    {
+        Assert.True(RhymeAnalyzer.DoRhyme("Cat", "hat"));
+    }
+
+    [Fact]
+    public void DoRhyme_UnknownWord_ReturnsFalse()
+    {
+        Assert.False(RhymeAnalyzer.DoRhyme("cat", "asdf"));
+        Assert.False(RhymeAnalyzer.DoRhyme("asdf", "cat"));
+    }
+
+    [Fact]
+    public void DoRhyme_ElevatorAndRadiator_ReturnsTrue()
+    {
+        Assert.True(RhymeAnalyzer.DoRhyme("elevator", "radiator"));
+    }
 }

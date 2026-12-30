@@ -14,4 +14,11 @@ public static class RhymeAnalyzer
         rhymingPart = string.Join(' ', phonemes.Skip(stressedSyllableIndex));
         return true;
     }
+
+    public static bool DoRhyme(string wordA, string wordB)
+    {
+        if (!TryGetRhymingPart(wordA, out string? rhymingPartA)) return false;
+        if (!TryGetRhymingPart(wordB, out string? rhymingPartB)) return false;
+        return rhymingPartA == rhymingPartB;
+    }
 }
