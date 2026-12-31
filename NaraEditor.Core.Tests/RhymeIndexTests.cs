@@ -38,4 +38,19 @@ public class RhymeIndexTests
         IReadOnlyList<string> rhymes = RhymeIndex.GetRhymes("read");
         Assert.Equal(rhymes.Count, rhymes.Distinct().Count());
     }
+
+    [Fact]
+    public void GetRhymes_Read_ContainsRedAndReed()
+    {
+        IReadOnlyList<string> rhymes = RhymeIndex.GetRhymes("read");
+        Assert.Contains("red", rhymes);
+        Assert.Contains("reed", rhymes);
+    }
+
+    [Fact]
+    public void GetRhymes_Cat_ReturnsSortedWords()
+    {
+        IReadOnlyList<string> rhymes = RhymeIndex.GetRhymes("cat");
+        Assert.Equal(rhymes, [.. rhymes.Order(StringComparer.Ordinal)]);
+    }
 }

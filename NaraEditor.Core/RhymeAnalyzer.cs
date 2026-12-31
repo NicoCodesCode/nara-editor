@@ -17,6 +17,22 @@ public static class RhymeAnalyzer
         return true;
     }
 
+    public static IReadOnlyList<string> GetAllRhymingParts(string word)
+    {
+        var rhymingParts = new HashSet<string>();
+
+        // stops at the first variant without a stressed vowel,
+        // so a few function words lose later variants
+        for (var n = 1;; n++)
+        {
+            string key = n == 1 ? word : $"{word}({n})";
+            if (!TryGetRhymingPart(key, out string? rhymingPart)) break;
+            rhymingParts.Add(rhymingPart);
+        }
+        
+        return [.. rhymingParts];
+    }
+
     public static bool DoRhyme(string wordA, string wordB)
     {
         if (!TryGetRhymingPart(wordA, out string? rhymingPartA)) return false;

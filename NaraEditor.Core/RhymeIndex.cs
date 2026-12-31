@@ -22,10 +22,16 @@ public static class RhymeIndex
 
     public static IReadOnlyList<string> GetRhymes(string word)
     {
+        var allWords = new HashSet<string>();
         word = word.ToLowerInvariant();
-        if (!RhymeAnalyzer.TryGetRhymingPart(word, out string? rhymingPart)) return [];
-        return Index.TryGetValue(rhymingPart, out HashSet<string>? words) 
-            ? words.Where(w => w != word).ToList() 
-            : [];
+        
+        IReadOnlyList<string> rhymingParts = RhymeAnalyzer.GetAllRhymingParts(word);
+        foreach (string rhymingPart in rhymingParts)
+        {
+            if (!Index.TryGetValue(rhymingPart, out HashSet<string>? words)) continue;
+            allWords.UnionWith(words.Where(w => w != word));
+        }
+
+        return [.. allWords.Order(StringComparer.Ordinal)];
     }
 }

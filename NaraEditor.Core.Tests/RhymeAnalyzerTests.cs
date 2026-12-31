@@ -68,4 +68,10 @@ public class RhymeAnalyzerTests
     {
         Assert.True(RhymeAnalyzer.DoRhyme("elevator", "radiator"));
     }
+
+    [Fact]
+    public void GetAllRhymingParts_Read_ReturnsTwoParts()
+    {
+        Assert.Equal(2, RhymeAnalyzer.GetAllRhymingParts("read").Count);
+    }
 }
