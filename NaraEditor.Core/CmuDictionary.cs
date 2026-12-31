@@ -7,7 +7,7 @@ public static class CmuDictionary
 {
     private const string ResourceName = "NaraEditor.Core.Data.cmudict.dict";
     private static readonly Assembly Assembly = Assembly.GetExecutingAssembly();
-    private static readonly Dictionary<string, string[]> CmuDict = new();
+    internal static readonly Dictionary<string, string[]> CmuDict = new();
 
     static CmuDictionary()
     {

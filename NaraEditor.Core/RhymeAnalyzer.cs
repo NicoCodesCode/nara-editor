@@ -1,8 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace NaraEditor.Core;
 
 public static class RhymeAnalyzer
 {
-    public static bool TryGetRhymingPart(string word, out string? rhymingPart)
+    public static bool TryGetRhymingPart(string word, [NotNullWhen(true)] out string? rhymingPart)
     {
         rhymingPart = null;
         if (!CmuDictionary.TryGetPhonemes(word, out string[]? phonemes)) return false;
