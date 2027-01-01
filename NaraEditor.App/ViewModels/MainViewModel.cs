@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Threading.Tasks;
 using App.Services;
@@ -13,12 +15,18 @@ public partial class MainViewModel : ViewModelBase
 {
     private readonly IFileDialogService _fileDialogService; 
     private string? _currentFilePath;
-    
-    [ObservableProperty]
-    public partial TextDocument FileContent { get; set; } = new();
 
     [ObservableProperty]
+    public partial TextDocument FileContent { get; set; } = new();
+    
+    [ObservableProperty]
     public partial int WordCount { get; set; } = 0;
+
+    [ObservableProperty]
+    public partial string? SearchWord { get; set; } = null;
+    
+    [ObservableProperty]
+    public partial ObservableCollection<string> Rhymes { get; set; } = [];
     
     [ObservableProperty] 
     public partial string? ErrorMessage { get; set; } = null;
@@ -73,6 +81,23 @@ public partial class MainViewModel : ViewModelBase
         {
             _currentFilePath = path;
         }
+    }
+
+    [RelayCommand]
+    private void FindRhymes()
+    {
+        ErrorMessage = null;
+        if (SearchWord is null or "") return;
+        
+        IReadOnlyList<string> rhymes = RhymeIndex.GetRhymes(SearchWord.Trim());
+        if (rhymes.Count == 0)
+        {
+            Rhymes.Clear();
+            ErrorMessage = $"No rhymes found for {SearchWord}";
+            return;
+        }
+        
+        Rhymes = [.. rhymes];
     }
     
     partial void OnFileContentChanged(TextDocument oldValue, TextDocument newValue)
