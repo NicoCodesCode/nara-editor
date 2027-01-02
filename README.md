@@ -1,5 +1,7 @@
 # NaraEditor
 
+[![CI](https://github.com/NicoCodesCode/nara-editor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NicoCodesCode/nara-editor/actions/workflows/ci.yml)
+
 A cross-platform desktop text editor made for writing poetry and song lyrics, 
 with a built-in rhyme finder that works fully offline.
 
