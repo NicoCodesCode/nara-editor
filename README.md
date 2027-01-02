@@ -20,6 +20,16 @@ and [AvaloniaEdit](https://github.com/AvaloniaUI/AvaloniaEdit), following the MV
     - Handles words with several pronunciations (for example, "read" returns rhymes for both "red" and "reed")
     - Results are sorted alphabetically
 
+## Download
+
+Prebuilt, self-contained builds for Windows, Linux and macOS (Apple Silicon) are on the [Releases page](https://github.com/YOUR-USERNAME/NaraEditor/releases). Download the zip for your system, extract it and run the executable.
+
+Notes:
+
+- The builds are **unsigned**, so Windows SmartScreen or macOS Gatekeeper may show a security warning.
+- On Linux and macOS you may need to mark the file as executable first: `chmod +x <executable name>`.
+
+
 ## How the rhyme engine works
 
 The engine lives in the class library `NaraEditor.Core`. 
@@ -36,17 +46,18 @@ The engine lives in the class library `NaraEditor.Core`.
 NaraEditor.App/          Avalonia UI: views (AXAML), view models, file dialog service
 NaraEditor.Core/         Rhyme engine, word counter, embedded CMU dictionary
 NaraEditor.Core.Tests/   xUnit tests for the engine
+.github/workflows/       CI (build and test) and release (publish builds on tags)
 ```
 
-The view model talks to the file pickers through an `IFileDialogService` interface, 
-so it has no dependency on any window or control.
+The view model talks to the file pickers through an `IFileDialogService` interface, so it has no dependency on any window or control.
 
-## Getting started
 
-Requirements: the [.NET SDK](https://dotnet.microsoft.com/download) (version: 10.0).
+## Building from source
+
+Requirements: the [.NET SDK](https://dotnet.microsoft.com/download) (10.0 or newer).
 
 ```bash
-git clone https://github.com/NicoCodesCode/NaraEditor.git
+git clone https://github.com/YOUR-USERNAME/NaraEditor.git
 cd NaraEditor
 dotnet run --project NaraEditor.App
 ```
@@ -72,8 +83,8 @@ This is a finished first version, not a complete product. Things that aren't bui
 
 ## Credits
 
-- [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), Carnegie Mellon University (BSD-style license; 
-    keep its notice with any distribution)
+- [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), 
+    Carnegie Mellon University (BSD-style license, full text in [THIRD-PARTY-NOTICES.md](https://github.com/NicoCodesCode/nara-editor/blob/main/THIRD-PARTY-NOTICES.md))
 - [Avalonia UI](https://avaloniaui.net/) and [AvaloniaEdit](https://github.com/AvaloniaUI/AvaloniaEdit)
 - [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet)
 
